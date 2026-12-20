@@ -59,8 +59,14 @@
 
 <body class="bg-gray-50 text-gray-800 font-sans flex flex-col min-h-screen relative">
 
+    <!-- Database Load Error Banner (Hidden unless Firestore fails to connect) -->
+    <div id="db-error-banner" class="hidden fixed top-0 left-0 right-0 bg-red-700 text-white text-xs md:text-sm py-3 px-6 z-[9999999] flex items-center justify-center gap-4 shadow-lg">
+        <span><i class="fas fa-exclamation-triangle mr-2"></i>Could not load live content from database. Editing is locked to prevent data loss.</span>
+        <button onclick="location.reload()" class="bg-white text-red-700 font-bold px-3 py-1 rounded hover:bg-gray-100 transition">Retry</button>
+    </div>
+
     <div id="splash-screen" class="fixed inset-0 bg-darkGreen z-[999999] flex flex-col items-center justify-center transition-opacity">
-        <img src="logo.jpg" data-db-field="mainLogo" alt="Central College Maharagama Crest" class="editable-img splash-logo w-24 h-24 md:w-32 md:h-32 object-contain bg-white rounded-full p-2 mb-8 shadow-[0_0_40px_rgba(212,175,55,0.25)]">
+        <img id="splash-logo-img" src="logo.jpg" alt="Central College Maharagama Crest" class="splash-logo w-24 h-24 md:w-32 md:h-32 object-contain bg-white rounded-full p-2 mb-8 shadow-[0_0_40px_rgba(212,175,55,0.25)]">
         <div class="flex space-x-3 md:space-x-5 text-xl md:text-4xl text-white font-serif tracking-[0.2em] drop-shadow-lg uppercase">
             <span class="splash-word" style="animation-delay: 0.8s;">Know</span><span class="splash-word" style="animation-delay: 1.2s;">What</span><span class="splash-word" style="animation-delay: 1.6s;">To</span><span class="splash-word" style="animation-delay: 2.0s;">Do</span><span class="splash-word" style="animation-delay: 2.4s;">And</span><span class="splash-word" style="animation-delay: 2.8s;">Do</span><span class="splash-word" style="animation-delay: 3.2s;">It</span>
         </div>
@@ -81,7 +87,7 @@
     <header id="main-header" class="sticky top-0 z-40 bg-darkGreen/85 backdrop-blur-md shadow-lg border-b-2 border-schoolGold/50 transition-all duration-300 relative">
         <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 h-20 flex items-center justify-between">
             <div class="flex items-center space-x-3 cursor-pointer transition duration-300 transform hover:scale-105 origin-left pl-2 md:pl-4" onclick="navigateIfNotEditing('home')">
-                <img src="logo.jpg" data-db-field="mainLogo" alt="Central College Maharagama Crest" class="editable-img w-14 h-14 object-contain bg-white rounded-full p-1 shadow">
+                <img id="header-logo-img" src="logo.jpg" data-db-field="mainLogo" alt="Central College Maharagama Crest" class="editable-img w-14 h-14 object-contain bg-white rounded-full p-1 shadow">
                 <div>
                     <h1 class="font-serif text-xl md:text-2xl font-bold text-white leading-tight tracking-wide drop-shadow">CENTRAL COLLEGE MAHARAGAMA</h1>
                     <p class="text-[10px] md:text-xs text-schoolGold font-semibold uppercase tracking-widest mt-0.5">Maharagama • Western Province</p>
@@ -123,7 +129,7 @@
             <div id="live-heroBg" class="hero-bg editable-bg text-white px-4 text-center w-full -mt-20 pt-20" data-db-field="heroBg" data-bg-url="schoolimg.jpg" style="background-image: url('schoolimg.jpg');">
                 <div class="max-w-5xl mx-auto flex flex-col items-center">
                     <h2 id="live-heroSub" class="editable-text font-serif text-2xl md:text-4xl italic tracking-wide mb-3 drop-shadow-lg text-gray-200" data-db-field="heroSub">Welcome to</h2>
-                    <h1 id="live-heroTitle" class="editable-text font-serif text-5xl md:text-7xl lg:text-8xl font-bold mb-4 tracking-tight drop-shadow-[0_4px_8px_rgba(0,0,0,0.8)] text-white" data-db-field="heroTitle">Central College<br>Maharagama</h1>
+                    <h1 id="live-heroTitle" class="editable-text whitespace-pre-wrap font-serif text-5xl md:text-7xl lg:text-8xl font-bold mb-4 tracking-tight drop-shadow-[0_4px_8px_rgba(0,0,0,0.8)] text-white" data-db-field="heroTitle">Central College<br>Maharagama</h1>
                     <p id="live-heroMottoSin" class="editable-text font-sinhala text-xl md:text-2xl text-schoolGold font-semibold mb-3 tracking-wide drop-shadow-md" data-db-field="heroMottoSin">කළයුත්ත දැන එය කරනු</p>
                     <p id="live-heroMottoEng" class="editable-text text-sm md:text-lg text-gray-200 font-bold tracking-widest max-w-2xl mx-auto drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] mb-10 uppercase" data-db-field="heroMottoEng">A Generation That Conquers The World With Good Technology</p>
                 </div>
@@ -175,7 +181,7 @@
                     <div onclick="navigateIfNotEditing('news')" class="cursor-pointer group bg-white rounded-3xl p-8 md:p-10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col md:flex-row items-center gap-8 border border-gray-100 hover:border-schoolGold">
                         <div class="w-24 h-24 md:w-32 md:h-32 flex-shrink-0 relative rounded-full bg-schoolGreen/10 shadow-inner overflow-hidden">
                             <div class="absolute inset-0 flex items-center justify-center text-schoolGreen text-4xl md:text-5xl"><i class="fas fa-newspaper"></i></div>
-                            <img id="live-link1Img" class="editable-img absolute inset-0 w-full h-full object-cover rounded-full" style="opacity: 0;" onload="this.style.opacity='1'" onerror="this.style.opacity='0'" src="" data-db-field="link1Img" alt="">
+                            <img id="live-link1Img" class="editable-img absolute inset-0 w-full h-full object-cover rounded-full" style="opacity: 0;" onload="if(this.getAttribute('src')) this.style.opacity='1'" onerror="this.style.opacity='0'" src="" data-db-field="link1Img" alt="">
                         </div>
                         <div class="text-center md:text-left w-full">
                             <h4 id="live-link1Title" class="editable-text block font-serif font-bold text-2xl md:text-3xl mb-3 text-gray-800 group-hover:text-schoolGreen transition" data-db-field="link1Title">College News & Events</h4>
@@ -186,7 +192,7 @@
                     <div onclick="navigateIfNotEditing('academics')" class="cursor-pointer group bg-white rounded-3xl p-8 md:p-10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col md:flex-row items-center gap-8 border border-gray-100 hover:border-schoolGold">
                         <div class="w-24 h-24 md:w-32 md:h-32 flex-shrink-0 relative rounded-full bg-yellow-50 shadow-inner overflow-hidden md:order-last">
                             <div class="absolute inset-0 flex items-center justify-center text-schoolGold text-4xl md:text-5xl"><i class="fas fa-graduation-cap"></i></div>
-                            <img id="live-link2Img" class="editable-img absolute inset-0 w-full h-full object-cover rounded-full" style="opacity: 0;" onload="this.style.opacity='1'" onerror="this.style.opacity='0'" src="" data-db-field="link2Img" alt="">
+                            <img id="live-link2Img" class="editable-img absolute inset-0 w-full h-full object-cover rounded-full" style="opacity: 0;" onload="if(this.getAttribute('src')) this.style.opacity='1'" onerror="this.style.opacity='0'" src="" data-db-field="link2Img" alt="">
                         </div>
                         <div class="text-center md:text-right flex-grow w-full">
                             <h4 id="live-link2Title" class="editable-text block font-serif font-bold text-2xl md:text-3xl mb-3 text-gray-800 group-hover:text-schoolGreen transition" data-db-field="link2Title">Academics & Curricula</h4>
@@ -197,7 +203,7 @@
                     <div onclick="navigateIfNotEditing('sports')" class="cursor-pointer group bg-white rounded-3xl p-8 md:p-10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col md:flex-row items-center gap-8 border border-gray-100 hover:border-schoolGold">
                         <div class="w-24 h-24 md:w-32 md:h-32 flex-shrink-0 relative rounded-full bg-schoolGreen/10 shadow-inner overflow-hidden">
                             <div class="absolute inset-0 flex items-center justify-center text-schoolGreen text-4xl md:text-5xl"><i class="fas fa-running"></i></div>
-                            <img id="live-link3Img" class="editable-img absolute inset-0 w-full h-full object-cover rounded-full" style="opacity: 0;" onload="this.style.opacity='1'" onerror="this.style.opacity='0'" src="" data-db-field="link3Img" alt="">
+                            <img id="live-link3Img" class="editable-img absolute inset-0 w-full h-full object-cover rounded-full" style="opacity: 0;" onload="if(this.getAttribute('src')) this.style.opacity='1'" onerror="this.style.opacity='0'" src="" data-db-field="link3Img" alt="">
                         </div>
                         <div class="text-center md:text-left w-full">
                             <h4 id="live-link3Title" class="editable-text block font-serif font-bold text-2xl md:text-3xl mb-3 text-gray-800 group-hover:text-schoolGreen transition" data-db-field="link3Title">Sports & Athletics</h4>
@@ -208,7 +214,7 @@
                     <div onclick="navigateIfNotEditing('clubs')" class="cursor-pointer group bg-white rounded-3xl p-8 md:p-10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col md:flex-row items-center gap-8 border border-gray-100 hover:border-schoolGold">
                         <div class="w-24 h-24 md:w-32 md:h-32 flex-shrink-0 relative rounded-full bg-yellow-50 shadow-inner overflow-hidden md:order-last">
                             <div class="absolute inset-0 flex items-center justify-center text-schoolGold text-4xl md:text-5xl"><i class="fas fa-users"></i></div>
-                            <img id="live-link4Img" class="editable-img absolute inset-0 w-full h-full object-cover rounded-full" style="opacity: 0;" onload="this.style.opacity='1'" onerror="this.style.opacity='0'" src="" data-db-field="link4Img" alt="">
+                            <img id="live-link4Img" class="editable-img absolute inset-0 w-full h-full object-cover rounded-full" style="opacity: 0;" onload="if(this.getAttribute('src')) this.style.opacity='1'" onerror="this.style.opacity='0'" src="" data-db-field="link4Img" alt="">
                         </div>
                         <div class="text-center md:text-right flex-grow w-full">
                             <h4 id="live-link4Title" class="editable-text block font-serif font-bold text-2xl md:text-3xl mb-3 text-gray-800 group-hover:text-schoolGreen transition" data-db-field="link4Title">Clubs & Societies</h4>
@@ -297,14 +303,14 @@
                 <div class="bg-white rounded-xl shadow-lg border-t-4 border-schoolGold overflow-hidden flex flex-col h-fit">
                     <div class="h-72 relative bg-schoolGreen/10 flex items-center justify-center">
                         <i class="fas fa-user-tie text-6xl text-schoolGreen absolute opacity-20"></i>
-                        <img id="live-prinImg" class="editable-img relative z-10 w-full h-full object-cover" data-db-field="prinImg" src="" style="opacity: 0;" onload="this.style.opacity='1'" onerror="this.style.opacity='0'" alt="Principal">
+                        <img id="live-prinImg" class="editable-img relative z-10 w-full h-full object-cover" data-db-field="prinImg" src="" style="opacity: 0;" onload="if(this.getAttribute('src')) this.style.opacity='1'" onerror="this.style.opacity='0'" alt="Principal">
                     </div>
                     <div class="p-6 bg-darkGreen text-white text-center">
                         <h3 id="live-prinName" class="editable-text font-serif text-xl font-bold text-schoolGold" data-db-field="prinName">Mr. Principal Name</h3>
                         <p id="live-prinTitle" class="editable-text text-xs uppercase tracking-widest mt-1 text-gray-300" data-db-field="prinTitle">Principal / SLEAS I</p>
                     </div>
                     <div class="p-6 flex-grow bg-white">
-                        <p id="live-prinMsg" class="editable-text text-sm text-gray-600 leading-relaxed italic" data-db-field="prinMsg">"It is with great pride that I welcome you to Central College Maharagama. Our primary commitment is to produce well-rounded citizens equipped with knowledge, practical skills, and unwavering values to conquer the modern world."</p>
+                        <p id="live-prinMsg" class="editable-text whitespace-pre-wrap text-sm text-gray-600 leading-relaxed italic" data-db-field="prinMsg">"It is with great pride that I welcome you to Central College Maharagama. Our primary commitment is to produce well-rounded citizens equipped with knowledge, practical skills, and unwavering values to conquer the modern world."</p>
                     </div>
                 </div>
 
@@ -312,14 +318,14 @@
                 <div class="bg-white rounded-xl shadow-lg border-t-4 border-schoolGreen overflow-hidden flex flex-col h-fit">
                     <div class="h-72 relative bg-schoolGreen/10 flex items-center justify-center">
                         <i class="fas fa-user-tie text-6xl text-schoolGreen absolute opacity-20"></i>
-                        <img id="live-vicePrinImg" class="editable-img relative z-10 w-full h-full object-cover" data-db-field="vicePrinImg" src="" style="opacity: 0;" onload="this.style.opacity='1'" onerror="this.style.opacity='0'" alt="Deputy Principal">
+                        <img id="live-vicePrinImg" class="editable-img relative z-10 w-full h-full object-cover" data-db-field="vicePrinImg" src="" style="opacity: 0;" onload="if(this.getAttribute('src')) this.style.opacity='1'" onerror="this.style.opacity='0'" alt="Deputy Principal">
                     </div>
                     <div class="p-6 bg-darkGreen text-white text-center">
                         <h3 id="live-vicePrinName" class="editable-text font-serif text-xl font-bold text-schoolGold" data-db-field="vicePrinName">Mrs. Deputy Principal Name</h3>
                         <p id="live-vicePrinTitle" class="editable-text text-xs uppercase tracking-widest mt-1 text-gray-300" data-db-field="vicePrinTitle">Deputy Principal</p>
                     </div>
                     <div class="p-6 flex-grow bg-white">
-                        <p id="live-vicePrinMsg" class="editable-text text-sm text-gray-600 leading-relaxed italic" data-db-field="vicePrinMsg">"Our administration works tirelessly to ensure a safe, disciplined, and nurturing environment. We focus on holistic development, bridging academic rigor with essential life skills to prepare our students for the future."</p>
+                        <p id="live-vicePrinMsg" class="editable-text whitespace-pre-wrap text-sm text-gray-600 leading-relaxed italic" data-db-field="vicePrinMsg">"Our administration works tirelessly to ensure a safe, disciplined, and nurturing environment. We focus on holistic development, bridging academic rigor with essential life skills to prepare our students for the future."</p>
                     </div>
                 </div>
             </div>
@@ -341,11 +347,9 @@
                     <i class="fas fa-music absolute -bottom-4 -right-4 text-8xl text-schoolGreen/10 transform -rotate-12"></i>
                     <h3 id="live-anthemTitle" class="editable-text font-serif text-2xl font-bold text-schoolGreen mb-4 text-center relative z-10" data-db-field="anthemTitle">College Anthem</h3>
                     <div class="w-16 h-1 bg-schoolGold mb-8 mx-auto relative z-10"></div>
-                    <div id="live-anthemText" class="editable-text w-full text-center text-darkGreen font-sinhala leading-loose text-lg md:text-xl font-medium relative z-10" data-db-field="anthemText">
-                        සිරිලක බැබළෙන විදුහල් මාතා<br>
-                        මහරගම මධ්‍ය මහා විද්‍යාලය...<br>
-                        (Replace with full Sinhala anthem lyrics)
-                    </div>
+                    <div id="live-anthemText" class="editable-text whitespace-pre-wrap w-full text-center text-darkGreen font-sinhala leading-loose text-lg md:text-xl font-medium relative z-10" data-db-field="anthemText">සිරිලක බැබළෙන විදුහල් මාතා
+මහරගම මධ්‍ය මහා විද්‍යාලය...
+(Replace with full Sinhala anthem lyrics)</div>
                 </div>
             </div>
 
@@ -357,7 +361,7 @@
             <div class="bg-white p-8 md:p-10 rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-gray-100 mb-12">
                 <div class="h-64 md:h-96 w-full bg-gray-100 rounded-xl mb-8 relative overflow-hidden flex items-center justify-center border-4 border-schoolGold/20">
                     <i class="fas fa-users text-6xl text-gray-300 absolute"></i>
-                    <img id="live-prefectImg" class="editable-img relative z-10 w-full h-full object-cover" data-db-field="prefectImg" src="" style="opacity: 0;" onload="this.style.opacity='1'" onerror="this.style.opacity='0'" alt="Prefect Board">
+                    <img id="live-prefectImg" class="editable-img relative z-10 w-full h-full object-cover" data-db-field="prefectImg" src="" style="opacity: 0;" onload="if(this.getAttribute('src')) this.style.opacity='1'" onerror="this.style.opacity='0'" alt="Prefect Board">
                 </div>
                 <h3 id="live-prefectTitle" class="editable-text font-serif text-2xl md:text-3xl font-bold text-schoolGreen mb-4 text-center" data-db-field="prefectTitle">The Prefect Board (2025/2026)</h3>
                 <p id="live-prefectText" class="editable-text text-gray-600 text-center max-w-4xl mx-auto leading-relaxed" data-db-field="prefectText">The Prefect Board is the pinnacle of student leadership at Central College Maharagama. Handpicked for their exemplary discipline, academic standing, and commitment to the college, they serve as role models and act as the vital link between the student body and the administration.</p>
@@ -369,7 +373,7 @@
                 <div class="bg-white rounded-xl shadow-lg border border-gray-100 p-8 flex flex-col xl:flex-row gap-6 items-center text-center xl:text-left">
                     <div class="w-32 h-32 flex-shrink-0 relative rounded-full overflow-hidden border-4 border-schoolGold bg-gray-100 flex items-center justify-center shadow-inner">
                         <i class="fas fa-user-graduate text-4xl text-gray-300 absolute"></i>
-                        <img id="live-headBoyImg" class="editable-img relative z-10 w-full h-full object-cover" data-db-field="headBoyImg" src="" style="opacity: 0;" onload="this.style.opacity='1'" onerror="this.style.opacity='0'" alt="Head Boy">
+                        <img id="live-headBoyImg" class="editable-img relative z-10 w-full h-full object-cover" data-db-field="headBoyImg" src="" style="opacity: 0;" onload="if(this.getAttribute('src')) this.style.opacity='1'" onerror="this.style.opacity='0'" alt="Head Boy">
                     </div>
                     <div>
                         <h4 id="live-headBoyName" class="editable-text font-serif text-xl md:text-2xl font-bold text-schoolGreen" data-db-field="headBoyName">Head Boy Name</h4>
@@ -381,7 +385,7 @@
                 <div class="bg-white rounded-xl shadow-lg border border-gray-100 p-8 flex flex-col xl:flex-row gap-6 items-center text-center xl:text-left">
                     <div class="w-32 h-32 flex-shrink-0 relative rounded-full overflow-hidden border-4 border-schoolGold bg-gray-100 flex items-center justify-center shadow-inner">
                         <i class="fas fa-user-graduate text-4xl text-gray-300 absolute"></i>
-                        <img id="live-headGirlImg" class="editable-img relative z-10 w-full h-full object-cover" data-db-field="headGirlImg" src="" style="opacity: 0;" onload="this.style.opacity='1'" onerror="this.style.opacity='0'" alt="Head Girl">
+                        <img id="live-headGirlImg" class="editable-img relative z-10 w-full h-full object-cover" data-db-field="headGirlImg" src="" style="opacity: 0;" onload="if(this.getAttribute('src')) this.style.opacity='1'" onerror="this.style.opacity='0'" alt="Head Girl">
                     </div>
                     <div>
                         <h4 id="live-headGirlName" class="editable-text font-serif text-xl md:text-2xl font-bold text-schoolGreen" data-db-field="headGirlName">Head Girl Name</h4>
@@ -394,7 +398,7 @@
     </main>
 
     <!-- Footer -->
-    <footer class="bg-darkGreen text-white pt-14 pb-8 border-t-4 border-schoolGold mt-12 relative z-40">
+    <footer id="main-footer" class="bg-darkGreen text-white pt-14 pb-8 border-t-4 border-schoolGold mt-12 relative z-40">
         <div class="max-w-7xl mx-auto px-8 sm:px-12 grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
             <!-- Contact Info -->
             <div>
@@ -471,10 +475,19 @@
                 <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-schoolGreen"></div>
             </label>
         </div>
-        <button id="save-live-edits-btn" class="hidden w-full bg-schoolGold hover:bg-yellow-500 text-darkGreen font-bold py-2 rounded shadow transition items-center justify-center">
-            <i class="fas fa-save mr-2"></i> Save Page Changes
+        <button id="save-live-edits-btn" class="hidden w-full bg-schoolGold hover:bg-yellow-500 text-darkGreen font-bold py-2 rounded shadow transition items-center justify-center text-sm">
+            <i class="fas fa-save mr-2"></i> <span id="save-btn-label">Save Home Changes</span>
         </button>
         <p id="save-status" class="text-xs font-bold text-schoolGreen text-center hidden">Changes Live!</p>
+        <div class="border-t pt-2 flex gap-2">
+            <button id="export-backup-btn" class="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 text-[11px] font-bold py-1.5 px-2 rounded transition" title="Download a JSON backup of all pages">
+                <i class="fas fa-download mr-1"></i> Backup
+            </button>
+            <button id="import-backup-btn" class="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 text-[11px] font-bold py-1.5 px-2 rounded transition" title="Restore pages from a JSON backup">
+                <i class="fas fa-upload mr-1"></i> Restore
+            </button>
+            <input type="file" id="backup-file-picker" accept=".json" class="hidden">
+        </div>
     </div>
 
     <!-- NEWS EDITOR MODAL -->
@@ -536,11 +549,12 @@
         const db = getFirestore(app);
 
         window.newsData = {};
+        window.currentPage = 'home';
         let bannerInterval = null;
         let currentNewsImages = [];
         let hasLoadedFromDb = false;
 
-        function compressImageFile(file, maxWidth = 700, quality = 0.6) {
+        function compressImageFile(file, maxWidth = 650, quality = 0.58) {
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
                 reader.onload = (event) => {
@@ -567,19 +581,30 @@
             });
         }
 
+        function checkDocSizeSafe(payload, docLabel) {
+            const bytes = new Blob([JSON.stringify(payload)]).size;
+            if (bytes > 950000) {
+                alert(`Cannot save ${docLabel}: total size is ${(bytes / 1024).toFixed(0)} KB, which is too close to Firestore's 1,000 KB limit. Please remove a photo or use smaller images.`);
+                return false;
+            }
+            return true;
+        }
+
         const globalPicker = document.getElementById('global-image-picker');
         let pickerCallback = null;
+        let pickerMaxWidth = 650;
 
         globalPicker.addEventListener('change', async (e) => {
             const file = e.target.files[0];
             if (!file || !pickerCallback) return;
             try {
-                const compressedDataUrl = await compressImageFile(file);
+                const compressedDataUrl = await compressImageFile(file, pickerMaxWidth, 0.58);
                 pickerCallback(compressedDataUrl);
             } catch (err) {
                 alert("Could not process image file.");
             }
             globalPicker.value = '';
+            pickerMaxWidth = 650;
         });
 
         function renderDynamicArrays(data) {
@@ -647,7 +672,7 @@
             spContainer.innerHTML = '';
             sports.forEach((sp, index) => {
                 const isOdd = (index % 2 !== 0); const orderClass = isOdd ? 'md:order-last' : ''; const alignClass = isOdd ? 'md:text-right' : 'md:text-left'; const bgClass = (sp.color === 'schoolGreen') ? 'bg-schoolGreen/10' : 'bg-yellow-50';
-                spContainer.innerHTML += `<div class="dynamic-sport-card relative bg-white rounded-3xl p-8 md:p-10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] flex flex-col md:flex-row items-center gap-8 border border-gray-100 group" data-color="${sp.color}" data-icon="${sp.icon}"><button class="admin-only delete-card-btn absolute top-4 right-4 bg-red-600 text-white rounded-full w-8 h-8 items-center justify-center text-sm z-10 transition hover:scale-110 shadow-lg" onclick="this.parentElement.remove()"><i class="fas fa-times"></i></button><div class="sport-icon-box w-full md:w-2/5 h-64 ${bgClass} rounded-2xl overflow-hidden flex items-center justify-center text-${sp.color} text-6xl flex-shrink-0 relative ${orderClass}"><i class="fas ${sp.icon}"></i><img class="sport-img editable-img absolute inset-0 w-full h-full object-cover rounded-2xl" style="${sp.img ? 'opacity: 1;' : 'opacity: 0;'}" onload="if(this.src && !this.src.endsWith('undefined')) this.style.opacity='1'" onerror="this.style.opacity='0'" src="${sp.img || ''}"></div><div class="text-center ${alignClass} flex-grow w-full"><h4 class="sport-title editable-text block font-serif font-bold text-2xl md:text-3xl mb-3 text-gray-800">${sp.title}</h4><p class="sport-desc editable-text w-full text-gray-600 leading-relaxed text-sm md:text-base">${sp.desc}</p></div></div>`;
+                spContainer.innerHTML += `<div class="dynamic-sport-card relative bg-white rounded-3xl p-8 md:p-10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] flex flex-col md:flex-row items-center gap-8 border border-gray-100 group" data-color="${sp.color}" data-icon="${sp.icon}"><button class="admin-only delete-card-btn absolute top-4 right-4 bg-red-600 text-white rounded-full w-8 h-8 items-center justify-center text-sm z-10 transition hover:scale-110 shadow-lg" onclick="this.parentElement.remove()"><i class="fas fa-times"></i></button><div class="sport-icon-box w-full md:w-2/5 h-64 ${bgClass} rounded-2xl overflow-hidden flex items-center justify-center text-${sp.color} text-6xl flex-shrink-0 relative ${orderClass}"><i class="fas ${sp.icon}"></i><img class="sport-img editable-img absolute inset-0 w-full h-full object-cover rounded-2xl" style="${sp.img ? 'opacity: 1;' : 'opacity: 0;'}" onload="if(this.getAttribute('src')) this.style.opacity='1'" onerror="this.style.opacity='0'" src="${sp.img || ''}"></div><div class="text-center ${alignClass} flex-grow w-full"><h4 class="sport-title editable-text block font-serif font-bold text-2xl md:text-3xl mb-3 text-gray-800">${sp.title}</h4><p class="sport-desc editable-text w-full text-gray-600 leading-relaxed text-sm md:text-base">${sp.desc}</p></div></div>`;
             });
             spContainer.innerHTML += `<button class="admin-only add-sport-btn bg-white rounded-3xl p-8 shadow-[0_8px_30px_rgb(0,0,0,0.06)] border-2 border-dashed border-gray-300 text-gray-400 flex flex-col items-center justify-center hover:bg-gray-50 transition w-full" onclick="addNewSport()"><i class="fas fa-plus text-4xl mb-4"></i><span class="text-lg font-bold uppercase">Add Sport Discipline</span></button>`;
 
@@ -668,7 +693,7 @@
                     <button class="admin-only delete-card-btn absolute top-3 right-3 bg-red-600 text-white rounded-full w-8 h-8 items-center justify-center text-sm z-10 transition hover:scale-110 shadow-lg" onclick="this.parentElement.remove()"><i class="fas fa-times"></i></button>
                     <div class="h-48 bg-schoolGreen/10 relative flex items-center justify-center text-schoolGreen text-4xl">
                         <i class="fas fa-users"></i>
-                        <img class="club-img editable-img absolute inset-0 w-full h-full object-cover" style="${club.img ? 'opacity: 1;' : 'opacity: 0;'}" onload="if(this.src && !this.src.endsWith('undefined')) this.style.opacity='1'" onerror="this.style.opacity='0'" src="${club.img || ''}">
+                        <img class="club-img editable-img absolute inset-0 w-full h-full object-cover" style="${club.img ? 'opacity: 1;' : 'opacity: 0;'}" onload="if(this.getAttribute('src')) this.style.opacity='1'" onerror="this.style.opacity='0'" src="${club.img || ''}">
                     </div>
                     <div class="p-6 flex-grow flex flex-col">
                         <h4 class="club-title editable-text font-serif font-bold text-xl text-schoolGreen mb-2">${club.title}</h4>
@@ -692,13 +717,18 @@
             e.preventDefault();
             e.stopPropagation();
             const targetEl = e.currentTarget;
+            pickerMaxWidth = targetEl.classList.contains('editable-bg') ? 900 : 650;
             pickerCallback = (compressedDataUrl) => {
                 if(targetEl.classList.contains('editable-bg')) { 
                     targetEl.style.backgroundImage = `url('${compressedDataUrl}')`; 
                     targetEl.setAttribute('data-bg-url', compressedDataUrl); 
                 } else { 
                     targetEl.src = compressedDataUrl; 
-                    targetEl.style.opacity = '1'; 
+                    targetEl.style.opacity = '1';
+                    if (targetEl.id === 'header-logo-img') {
+                        const splashLogo = document.getElementById('splash-logo-img');
+                        if (splashLogo) splashLogo.src = compressedDataUrl;
+                    }
                 }
             };
             globalPicker.click();
@@ -716,6 +746,7 @@
         }
 
         window.addNewBannerSlide = function() {
+            pickerMaxWidth = 900;
             pickerCallback = (compressedDataUrl) => {
                 const container = document.getElementById('live-banner-container');
                 const currentImgs = Array.from(container.querySelectorAll('img')).map(img => img.getAttribute('src'));
@@ -737,6 +768,29 @@
         function gatherStreamsData() { const arr = []; document.querySelectorAll('.dynamic-stream-card').forEach(card => { arr.push({ title: card.querySelector('.stream-title').innerText.trim(), desc: card.querySelector('.stream-desc').innerText.trim(), list: card.querySelector('.stream-list').innerText.trim(), icon: card.getAttribute('data-icon') || 'fa-book', color: card.getAttribute('data-color') || 'schoolGreen' }); }); return arr; }
         function gatherSportsData() { const arr = []; document.querySelectorAll('.dynamic-sport-card').forEach(card => { arr.push({ title: card.querySelector('.sport-title').innerText.trim(), desc: card.querySelector('.sport-desc').innerText.trim(), icon: card.getAttribute('data-icon') || 'fa-trophy', color: card.getAttribute('data-color') || 'schoolGreen', img: card.querySelector('.sport-img').getAttribute('src') || '' }); }); return arr; }
         function gatherClubsData() { const arr = []; document.querySelectorAll('.dynamic-club-card').forEach(card => { arr.push({ title: card.querySelector('.club-title').innerText.trim(), desc: card.querySelector('.club-desc').innerText.trim(), leader: card.querySelector('.club-leader').innerText.trim(), img: card.querySelector('.club-img').getAttribute('src') || '' }); }); return arr; }
+
+        function collectFieldsIn(selector) {
+            const out = {};
+            const root = document.querySelector(selector);
+            if (!root) return out;
+            root.querySelectorAll('.editable-text[data-db-field]').forEach(el => {
+                const dbField = el.getAttribute('data-db-field');
+                if (dbField) out[dbField] = el.innerText.trim();
+            });
+            root.querySelectorAll('.editable-img[data-db-field]').forEach(el => {
+                const dbField = el.getAttribute('data-db-field');
+                if (dbField) out[dbField] = el.getAttribute('src') || '';
+            });
+            root.querySelectorAll('.editable-bg[data-db-field]').forEach(el => {
+                const dbField = el.getAttribute('data-db-field');
+                if (dbField) out[dbField] = el.getAttribute('data-bg-url') || '';
+            });
+            root.querySelectorAll('.editable-link[data-db-field]').forEach(el => {
+                const dbField = el.getAttribute('data-db-field');
+                if (dbField) out[dbField] = el.getAttribute('href') || '#';
+            });
+            return out;
+        }
 
         window.addNewStat = function() {
             const btn = document.querySelector('.add-stat-btn'); const color = Math.random() > 0.5 ? 'schoolGreen' : 'schoolGold';
@@ -815,32 +869,60 @@
 
         async function fetchHomepage() {
             try {
-                const [homeSnap, bannerSnap, sportsSnap, clubsSnap, acadSnap] = await Promise.all([
+                const [homeSnap, aboutSnap, bannerSnap, sportsSnap, clubsSnap, acadSnap] = await Promise.all([
                     getDoc(doc(db, "pages", "home")),
+                    getDoc(doc(db, "pages", "about")),
                     getDoc(doc(db, "pages", "banners")),
                     getDoc(doc(db, "pages", "sports")),
                     getDoc(doc(db, "pages", "clubs")),
                     getDoc(doc(db, "pages", "academics"))
                 ]);
 
-                const data = homeSnap.exists() ? homeSnap.data() : {};
-                if (bannerSnap.exists() && bannerSnap.data().sportsBanners) data.sportsBanners = bannerSnap.data().sportsBanners;
-                if (sportsSnap.exists() && sportsSnap.data().sportsList) data.sportsList = sportsSnap.data().sportsList;
-                if (clubsSnap.exists() && clubsSnap.data().clubsList) data.clubsList = clubsSnap.data().clubsList;
-                if (acadSnap.exists()) {
-                    if (acadSnap.data().academicsStats) data.academicsStats = acadSnap.data().academicsStats;
-                    if (acadSnap.data().academicsStreams) data.academicsStreams = acadSnap.data().academicsStreams;
-                }
+                // Merge base home doc with page-specific docs (page-specific takes priority)
+                const data = Object.assign(
+                    {},
+                    homeSnap.exists() ? homeSnap.data() : {},
+                    acadSnap.exists() ? acadSnap.data() : {},
+                    sportsSnap.exists() ? sportsSnap.data() : {},
+                    clubsSnap.exists() ? clubsSnap.data() : {},
+                    aboutSnap.exists() ? aboutSnap.data() : {},
+                    bannerSnap.exists() ? bannerSnap.data() : {}
+                );
                 
-                document.querySelectorAll('.editable-text[data-db-field]').forEach(el => { const field = el.getAttribute('data-db-field'); if (data[field]) el.innerText = data[field]; });
-                document.querySelectorAll('.editable-img[data-db-field]').forEach(el => { const field = el.getAttribute('data-db-field'); if (data[field] && !data[field].startsWith('file:')) { el.src = data[field]; el.style.opacity = '1'; }});
-                document.querySelectorAll('.editable-bg[data-db-field]').forEach(el => { const field = el.getAttribute('data-db-field'); if (data[field] && !data[field].startsWith('file:')) { el.style.backgroundImage = `url('${data[field]}')`; el.setAttribute('data-bg-url', data[field]); }});
-                document.querySelectorAll('.editable-link[data-db-field]').forEach(el => { const field = el.getAttribute('data-db-field'); if (data[field]) { el.setAttribute('href', data[field]); }});
+                document.querySelectorAll('.editable-text[data-db-field]').forEach(el => {
+                    const field = el.getAttribute('data-db-field');
+                    if (data[field] !== undefined && data[field] !== "") el.innerText = data[field];
+                });
+                document.querySelectorAll('.editable-img[data-db-field]').forEach(el => {
+                    const field = el.getAttribute('data-db-field');
+                    if (data[field] && !data[field].startsWith('file:')) {
+                        el.src = data[field];
+                        el.style.opacity = '1';
+                        if (field === 'mainLogo') {
+                            const splashLogo = document.getElementById('splash-logo-img');
+                            if (splashLogo) splashLogo.src = data[field];
+                        }
+                    }
+                });
+                document.querySelectorAll('.editable-bg[data-db-field]').forEach(el => {
+                    const field = el.getAttribute('data-db-field');
+                    if (data[field] && !data[field].startsWith('file:')) {
+                        el.style.backgroundImage = `url('${data[field]}')`;
+                        el.setAttribute('data-bg-url', data[field]);
+                    }
+                });
+                document.querySelectorAll('.editable-link[data-db-field]').forEach(el => {
+                    const field = el.getAttribute('data-db-field');
+                    if (data[field]) el.setAttribute('href', data[field]);
+                });
                 
                 renderDynamicArrays(data);
                 hasLoadedFromDb = true;
+                document.getElementById('db-error-banner').classList.add('hidden');
             } catch(e) {
                 console.error("Error loading site data:", e);
+                hasLoadedFromDb = false;
+                document.getElementById('db-error-banner').classList.remove('hidden');
                 renderDynamicArrays({});
             }
         }
@@ -854,47 +936,132 @@
         onAuthStateChanged(auth, (user) => { if (user) { loginModal.classList.add('hidden'); adminBar.classList.remove('hidden'); } else { adminBar.classList.add('hidden'); } });
 
         function toggleEditMode(isActive) {
+            if (isActive && !hasLoadedFromDb) {
+                editToggle.checked = false;
+                alert("Database content has not loaded yet. Please wait a moment or click Retry at the top before editing.");
+                return;
+            }
             const textElements = document.querySelectorAll('.editable-text'); const imgElements = document.querySelectorAll('.editable-img, .editable-bg');
             const linkElements = document.querySelectorAll('.editable-link');
             if (isActive) {
-                document.body.classList.add('edit-mode-active'); saveBtn.classList.remove('hidden');
+                document.body.classList.add('edit-mode-active'); saveBtn.classList.remove('hidden'); saveBtn.classList.add('flex');
                 textElements.forEach(el => { el.contentEditable = true; }); imgElements.forEach(el => { el.addEventListener('click', handleImageClick); });
                 linkElements.forEach(el => { el.addEventListener('click', handleLinkClick); });
             } else {
-                document.body.classList.remove('edit-mode-active'); saveBtn.classList.add('hidden');
+                document.body.classList.remove('edit-mode-active'); saveBtn.classList.add('hidden'); saveBtn.classList.remove('flex');
                 textElements.forEach(el => { el.contentEditable = false; }); imgElements.forEach(el => { el.removeEventListener('click', handleImageClick); });
                 linkElements.forEach(el => { el.removeEventListener('click', handleLinkClick); });
             }
         }
         editToggle.addEventListener('change', (e) => toggleEditMode(e.target.checked));
 
+        // SAFE PAGE-ISOLATED SAVE
         saveBtn.addEventListener('click', async () => {
-            if (!hasLoadedFromDb && !confirm("Existing database data did not finish loading. Saving now may overwrite previously saved photos. Continue?")) return;
-            saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Saving...'; saveBtn.disabled = true;
+            if (!hasLoadedFromDb) {
+                alert("Save blocked: Website data did not load from Firestore. Refresh the page and try again.");
+                return;
+            }
+            const page = window.currentPage || 'home';
+            const labelEl = document.getElementById('save-btn-label');
+            const prevLabel = labelEl ? labelEl.innerText : 'Save Page Changes';
+            saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Saving...';
+            saveBtn.disabled = true;
+
             try {
-                const homeData = {};
-                document.querySelectorAll('.editable-text[data-db-field]').forEach(el => { const dbField = el.getAttribute('data-db-field'); if(dbField) homeData[dbField] = el.innerText.trim(); });
-                document.querySelectorAll('.editable-img[data-db-field]').forEach(el => { const dbField = el.getAttribute('data-db-field'); if(dbField) homeData[dbField] = el.getAttribute('src'); });
-                document.querySelectorAll('.editable-bg[data-db-field]').forEach(el => { const dbField = el.getAttribute('data-db-field'); if(dbField) homeData[dbField] = el.getAttribute('data-bg-url'); });
-                document.querySelectorAll('.editable-link[data-db-field]').forEach(el => { const dbField = el.getAttribute('data-db-field'); if(dbField) homeData[dbField] = el.getAttribute('href'); });
-                
-                const bannersArr = [];
-                document.querySelectorAll('#live-banner-container img').forEach(img => { bannersArr.push(img.getAttribute('src')); });
+                // Header & Footer fields (small global fields merged safely into pages/home)
+                const globalFields = Object.assign({}, collectFieldsIn('#main-header'), collectFieldsIn('#main-footer'));
 
-                await Promise.all([
-                    setDoc(doc(db, "pages", "home"), homeData),
-                    setDoc(doc(db, "pages", "banners"), { sportsBanners: bannersArr }),
-                    setDoc(doc(db, "pages", "sports"), { sportsList: gatherSportsData() }),
-                    setDoc(doc(db, "pages", "clubs"), { clubsList: gatherClubsData() }),
-                    setDoc(doc(db, "pages", "academics"), { academicsStats: gatherStatsData(), academicsStreams: gatherStreamsData() })
-                ]);
+                if (page === 'home') {
+                    const homePayload = Object.assign({}, globalFields, collectFieldsIn('#page-home'));
+                    if (!checkDocSizeSafe(homePayload, 'Home Page')) return;
+                    await setDoc(doc(db, "pages", "home"), homePayload, { merge: true });
+                } else if (page === 'about') {
+                    const aboutPayload = collectFieldsIn('#page-about');
+                    if (!checkDocSizeSafe(aboutPayload, 'About Us Page')) return;
+                    await Promise.all([
+                        setDoc(doc(db, "pages", "about"), aboutPayload, { merge: true }),
+                        setDoc(doc(db, "pages", "home"), globalFields, { merge: true })
+                    ]);
+                } else if (page === 'sports') {
+                    const bannersArr = [];
+                    document.querySelectorAll('#live-banner-container img').forEach(img => { bannersArr.push(img.getAttribute('src')); });
+                    const bannerPayload = { sportsBanners: bannersArr };
+                    const sportsPayload = Object.assign({}, collectFieldsIn('#page-sports'), { sportsList: gatherSportsData() });
+                    if (!checkDocSizeSafe(bannerPayload, 'Sports Banners')) return;
+                    if (!checkDocSizeSafe(sportsPayload, 'Sports Page')) return;
+                    await Promise.all([
+                        setDoc(doc(db, "pages", "banners"), bannerPayload),
+                        setDoc(doc(db, "pages", "sports"), sportsPayload, { merge: true }),
+                        setDoc(doc(db, "pages", "home"), globalFields, { merge: true })
+                    ]);
+                } else if (page === 'clubs') {
+                    const clubsPayload = Object.assign({}, collectFieldsIn('#page-clubs'), { clubsList: gatherClubsData() });
+                    if (!checkDocSizeSafe(clubsPayload, 'Clubs Page')) return;
+                    await Promise.all([
+                        setDoc(doc(db, "pages", "clubs"), clubsPayload, { merge: true }),
+                        setDoc(doc(db, "pages", "home"), globalFields, { merge: true })
+                    ]);
+                } else if (page === 'academics') {
+                    const acadPayload = Object.assign({}, collectFieldsIn('#page-academics'), { academicsStats: gatherStatsData(), academicsStreams: gatherStreamsData() });
+                    if (!checkDocSizeSafe(acadPayload, 'Academics Page')) return;
+                    await Promise.all([
+                        setDoc(doc(db, "pages", "academics"), acadPayload, { merge: true }),
+                        setDoc(doc(db, "pages", "home"), globalFields, { merge: true })
+                    ]);
+                } else if (page === 'news') {
+                    await setDoc(doc(db, "pages", "home"), globalFields, { merge: true });
+                }
 
-                const status = document.getElementById('save-status'); status.classList.remove('hidden'); setTimeout(() => status.classList.add('hidden'), 3000);
+                const status = document.getElementById('save-status');
+                status.innerText = `Saved ${page.toUpperCase()} Live!`;
+                status.classList.remove('hidden');
+                setTimeout(() => status.classList.add('hidden'), 3000);
             } catch (e) {
                 console.error("Save error:", e);
                 alert("Save failed: " + e.message);
             } finally {
-                saveBtn.innerHTML = '<i class="fas fa-save mr-2"></i> Save Page Changes'; saveBtn.disabled = false;
+                saveBtn.innerHTML = `<i class="fas fa-save mr-2"></i> <span id="save-btn-label">${prevLabel}</span>`;
+                saveBtn.disabled = false;
+            }
+        });
+
+        // 1-CLICK BACKUP & RESTORE
+        document.getElementById('export-backup-btn').addEventListener('click', async () => {
+            try {
+                const docIds = ["home", "about", "banners", "sports", "clubs", "academics"];
+                const snaps = await Promise.all(docIds.map(id => getDoc(doc(db, "pages", id))));
+                const backup = { exportedAt: new Date().toISOString(), pages: {} };
+                docIds.forEach((id, i) => { if (snaps[i].exists()) backup.pages[id] = snaps[i].data(); });
+                const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `ccm-website-backup-${new Date().toISOString().slice(0, 10)}.json`;
+                a.click();
+                URL.revokeObjectURL(url);
+            } catch (e) {
+                alert("Backup failed: " + e.message);
+            }
+        });
+
+        const backupPicker = document.getElementById('backup-file-picker');
+        document.getElementById('import-backup-btn').addEventListener('click', () => backupPicker.click());
+        backupPicker.addEventListener('change', async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            try {
+                const text = await file.text();
+                const parsed = JSON.parse(text);
+                if (!parsed.pages || typeof parsed.pages !== 'object') throw new Error("Invalid backup file format.");
+                if (!confirm("Restore all page content and photos from this backup file? This will replace current page documents.")) return;
+                const writes = Object.entries(parsed.pages).map(([id, docData]) => setDoc(doc(db, "pages", id), docData));
+                await Promise.all(writes);
+                alert("Backup restored successfully! Reloading website...");
+                location.reload();
+            } catch (err) {
+                alert("Restore failed: " + err.message);
+            } finally {
+                backupPicker.value = '';
             }
         });
 
@@ -979,12 +1146,23 @@
     <!-- CLEAN NAVIGATION OVERRIDE -->
     <script>
         window.switchPage = function(pageId) {
+            window.currentPage = pageId;
+            if (typeof gtag === 'function') {
+                gtag('event', 'page_view', { page_title: pageId, page_path: '/' + pageId });
+            }
+
             document.querySelectorAll('.page-section').forEach(section => {
                 section.classList.add('hidden');
             });
             const targetSection = document.getElementById('page-' + pageId);
             if (targetSection) {
                 targetSection.classList.remove('hidden');
+            }
+
+            const saveLabel = document.getElementById('save-btn-label');
+            if (saveLabel) {
+                const niceNames = { home: 'Home', news: 'Header/Footer', academics: 'Academics', sports: 'Sports', clubs: 'Clubs', about: 'About Us' };
+                saveLabel.innerText = `Save ${niceNames[pageId] || 'Page'} Changes`;
             }
 
             document.querySelectorAll('.nav-btn').forEach(btn => {
